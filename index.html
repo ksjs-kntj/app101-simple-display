@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app101-simple-display</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* =========================
+       ナチュラル/グリーン系の見た目
+       ========================= */
+    :root {
+      --bg: #f6fbf7;
+      --card: #ffffff;
+      --ink: #193224;
+      --sub: #496a56;
+      --accent: #5bbf7a;
+      --accent-weak: #cfead9;
+      --muted: #9bb0a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: var(--sub);
+    }
+
+    p.desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 6px 0;
+      width: 100%;
+      border: 1px solid var(--muted);
+      border-radius: 8px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background: var(--accent-weak);
+      color: var(--ink);
+    }
+
+    .resultBox {
+      margin-top: 15px;
+      padding: 15px;
+      background: var(--accent-weak);
+      border-radius: 8px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>app101 Simple Display</h1>
+    <p class="desc">入力した文字をそのまま表示するシンプルなアプリです ✨</p>
+    <input id="textInput" type="text" placeholder="文字を入力してね" />
+    <button id="submitBtn">表示する</button>
+    <div class="resultBox">
+      <span id="resultText"></span>
+    </div>
+  </div>
+
+  <script>
+    // 0) 初期化（DOM参照）
+    // TODO: input / button / result の要素を参照する
+    const textInputEl = document.getElementById('textInput');
+    const submitBtnEl = document.getElementById('submitBtn');
+    const resultTextEl = document.getElementById('resultText');
+
+    // 1) 入力取得
+    // TODO: ボタンをクリックしたときに入力欄の文字列を取得する
+    const textInputValue = textInputEl.value;
+
+    // 2) 入力チェック
+    // TODO: 空文字かどうか判定する
+    const checkFunc = (textInputValue) => {
+      const isEmptyFlag = textInputValue === ''; 
+      return isEmptyFlag;
+    };
+
+    // テスト出力
+    console.log(checkFunc(textInputValue));
+
+    // 3) 処理
+    // TODO: 表示用の文字列を準備する（単純に入力値をそのまま表示）
+    const displayFunc = (textInputValue) => {
+      const displayTextValue = textInputValue;
+      return displayTextValue;
+    };
+
+    // 4) 表示
+    // TODO: 結果を resultText に反映する
+    submitBtnEl.addEventListener('click', () => {
+      // 入力取得
+      const textInputValue = textInputEl.value;
+      // 入力チェック
+      const isEmptyFlag = checkFunc(textInputValue);
+      // 処理
+      const displayTextValue = displayFunc(textInputValue);
+      // 表示
+      resultTextEl.textContent = displayTextValue;
+    });
+
+  </script>
+</body>
+</html>
